@@ -168,3 +168,7 @@ DOMAIN,static.clashpost.com
 DOMAIN-SUFFIX,supercell.com
 DOMAIN,son.zhiaon.top
 DOMAIN-SUFFIX,workbuddy.ai
+# GitHub Container Registry
+DOMAIN-SUFFIX,ghcr.io
+DOMAIN-SUFFIX,pkg-containers.githubusercontent.com
+DOMAIN-SUFFIX,containers.githubusercontent.com
