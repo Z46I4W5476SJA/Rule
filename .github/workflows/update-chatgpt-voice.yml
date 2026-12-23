@@ -1,0 +1,81 @@
+name: Update ChatGPT Voice in Ai.list
+
+on:
+  schedule:
+    - cron: '17 19 * * *'  # 03:17 Asia/Shanghai
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-chatgpt-voice
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Sync only the ChatGPT Voice block
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: python
+        run: |
+          import base64
+          import datetime
+          import ipaddress
+          import json
+          import os
+          import re
+          import subprocess
+
+          url = "https://openai.com/chatgpt-voice.json"
+          endpoint = "repos/" + os.environ["GITHUB_REPOSITORY"] + "/contents/Ai.list"
+          raw = subprocess.check_output([
+              "curl", "-fsSL", "--proto", "=https", "--max-time", "30",
+              "--retry", "3", "--max-filesize", "2097152", url
+          ], env={k: v for k, v in os.environ.items() if k != "GH_TOKEN"})
+          data = json.loads(raw)
+          stamp = datetime.datetime.fromisoformat(data["creationTime"].replace("Z", "+00:00")).date()
+          ips = set()
+          for row in data["prefixes"]:
+              net = ipaddress.IPv4Network(row["ipv4Prefix"])
+              if net.prefixlen != 32 or not net.is_global or net.is_multicast:
+                  raise ValueError("Unexpected non-public or non-host prefix")
+              ips.add(str(net))
+          if not ips:
+              raise ValueError("Empty voice address list")
+
+          doc = json.loads(subprocess.check_output(["gh", "api", endpoint + "?ref=main"]))
+          original = base64.b64decode(doc["content"])
+          text = original.decode("utf-8")
+          marker = "# > ChatGPT Voice (UDP 3478 / TCP 443)"
+          if text.count(marker) != 1:
+              raise ValueError("Missing or duplicate voice section")
+          pattern = (r"^" + re.escape(marker) + r"(?P<nl>\r?\n)# " + re.escape(url)
+                     + r" \((?P<date>\d{4}-\d{2}-\d{2})\)(?P=nl)"
+                     + r"(?P<rules>(?:IP-CIDR,[0-9.]+/32,no-resolve(?P=nl))+)"
+                     + r"(?=(?:\r?\n)*# > )")
+          block = re.search(pattern, text, re.MULTILINE)
+          if not block:
+              raise ValueError("Unexpected voice block or boundary; refusing to overwrite")
+          old = {line.split(",")[1] for line in block["rules"].splitlines()}
+          if stamp < datetime.date.fromisoformat(block["date"]) or len(ips) < 0.5 * len(old):
+              raise ValueError("Stale or potentially truncated source; review manually")
+          print(f"Voice IPs: {len(ips)}, added: {len(ips-old)}, removed: {len(old-ips)}")
+          if ips == old:
+              print("No change to Ai.list")
+              raise SystemExit(0)
+
+          nl = block["nl"]
+          rules = "".join(f"IP-CIDR,{ip},no-resolve{nl}" for ip in sorted(ips))
+          updated = (text[:block.start("date")] + stamp.isoformat() + ")" + nl
+                     + rules + text[block.end():]).encode("utf-8")
+          # GitHub rejects the write if Ai.list changed after the read.
+          payload = dict(branch="main", sha=doc["sha"],
+                         message="Sync ChatGPT Voice IPs in Ai.list",
+                         content=base64.b64encode(updated).decode("ascii"))
+          subprocess.run(["gh", "api", "--method", "PUT", endpoint, "--input", "-",
+                          "--jq", ".commit.html_url"], input=json.dumps(payload).encode(), check=True)
