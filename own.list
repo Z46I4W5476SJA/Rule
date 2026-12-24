@@ -1,172 +1,52 @@
-# 内容：自用杂乱规则
-
-# 代理工具箱
+# 自用补充分流规则，使用 Own 策略。每行只填写规则类型与匹配值。
 DOMAIN-SUFFIX,haitunt.org
-# 育碧
-DOMAIN-SUFFIX,ubisoft.com
-# Discord
-DOMAIN-SUFFIX,discord.com
-DOMAIN-SUFFIX,discordapp.com
-DOMAIN-SUFFIX,discordapp.net
-DOMAIN-SUFFIX,discordcdn.com
-DOMAIN-SUFFIX,discord.media
-DOMAIN-SUFFIX,discord.gg
-DOMAIN-SUFFIX,dis.gd
-DOMAIN-SUFFIX,discord.gift
-DOMAIN,gateway.discord.gg
-DOMAIN,cdn.discordapp.com
-DOMAIN,media.discordapp.net
-DOMAIN,dl.discordapp.net
-# ytoo机场
 DOMAIN-SUFFIX,y-too.com
-# surge软件更新
 DOMAIN-SUFFIX,nssurge.com
-# apkpure软件下载
-DOMAIN-SUFFIX,apkpure.com
-#surge社区
-DOMAIN,community.nssurge.com
-# immich人脸识别服务
-DOMAIN-SUFFIX,huggingface.co
-# ai检测
 DOMAIN-SUFFIX,aistupidlevel.info
-# 脚本成人版
-DOMAIN-SUFFIX,sleazyfork.org
-# 核心入口与旧域名防跳转（Gemini）
-DOMAIN-SUFFIX,bard.google.com
-# [关键] 修复 "无法加载对话" 的核心后台接口（Gemini）
-DOMAIN-SUFFIX,generativelanguage.googleapis.com
-DOMAIN-SUFFIX,alkalimakersuite-pa.clients6.google.com
-DOMAIN-SUFFIX,makersuite-pa.clients6.google.com
-# AI 模型与依赖库（Gemini）
 DOMAIN-SUFFIX,ogusercontent.com
-# v2ex每日最热
 DOMAIN-SUFFIX,v2exday.com
 DOMAIN,cdn.staticfile.org
-# 搬瓦工x-ui
 DOMAIN,bwg-box.wwjzx.top
-# 毒药测速
-DOMAIN-SUFFIX,duyaoss.com
-# ChatGPT提示词
 DOMAIN-SUFFIX,prompts.chat
-# missav
-DOMAIN-SUFFIX,missav.ws
-# notepad++
-DOMAIN-SUFFIX,notepad-plus-plus.org
-# warp下载
-DOMAIN-SUFFIX,warp.dev
-# python官网
-DOMAIN-SUFFIX,python.org
-# Homebrew更新网址
-DOMAIN-SUFFIX,brew.sh
-# AlDente电池软件更新
 DOMAIN-SUFFIX,apphousekitchen.com
-# MetaTube刮削
-DOMAIN-SUFFIX,javbus.com
-DOMAIN-SUFFIX,javdb.com
-DOMAIN-SUFFIX,jav321.com
-DOMAIN-SUFFIX,dmm.co.jp
-DOMAIN-SUFFIX,duga.jp
-DOMAIN-SUFFIX,mgstage.com
 DOMAIN-SUFFIX,faleno.jp
 DOMAIN-SUFFIX,sod.co.jp
 DOMAIN-SUFFIX,avantertainments.com
 DOMAIN-SUFFIX,dahlia-av.jp
 DOMAIN-SUFFIX,pansearch.me
 DOMAIN-SUFFIX,voce.chat
-# linuxdo官网
-DOMAIN-SUFFIX,linux.do
-# 1024社区
 DOMAIN-SUFFIX,1024.day
-# google voice
-DOMAIN-SUFFIX,telephony.goog
-DOMAIN,lens.l.google.com
-# 土耳其充值网站
 DOMAIN-SUFFIX,iyzico.com
 DOMAIN-SUFFIX,iyzipay.com
-# 98堂
-DOMAIN-SUFFIX,sehuatang.net
-# docker库
-DOMAIN-SUFFIX,docker.io
-DOMAIN-SUFFIX,docker.com
-# tmdb影视库
-DOMAIN-SUFFIX,tmdb.org
-# 三星固件下载
 DOMAIN-SUFFIX,samfw.com
-# FCM推送机制
-DOMAIN,checkin.gstatic.com
-# plex服务下载图片服务
-# DOMAIN,images.plex.tv
-# DOMAIN,metadata.provider.plex.tv
-# DOMAIN,metadata-static.plex.tv
-DOMAIN,image.tmdb.org
-# DOMAIN,assets.plex.tv
-# plex下载
-DOMAIN,downloads.plex.tv
-# 申请证书脚本
 DOMAIN,get.acme.sh
-# 浏览器系统
 DOMAIN-SUFFIX,tutous.com
-# foldersync
 DOMAIN-SUFFIX,foldersync.io
-# 机场测评
 DOMAIN-SUFFIX,duangks.com
-# ubuntu服务器时间同步
-DOMAIN,ntp.ubuntu.com
-# 七尺宇博客
 DOMAIN-SUFFIX,qichiyu.com
-# alist教程文档
 DOMAIN,alist.nn.ci
-# icloud历史版本下载
-DOMAIN-SUFFIX,uptodown.com
-# 川普社交
-DOMAIN-SUFFIX,truthsocial.com
-# wiki百科
-DOMAIN-SUFFIX,wikipedia.org
-# 一元机场
 DOMAIN-SUFFIX,xn--4gq62f52gdss.art
-# 奶昔机场
 DOMAIN-SUFFIX,nxboom.com
-# 安卓apk软件下载
-DOMAIN-SUFFIX,apkmirror.com
-# typora编辑器
-DOMAIN-SUFFIX,typora.io
-# 防火墙测试网站
-DOMAIN-SUFFIX,greatfire.org
-# nodeseek
-DOMAIN-SUFFIX,nodeseek.com
-# IP测试
 DOMAIN-SUFFIX,ip.im
-# x官网
-DOMAIN-SUFFIX,x.com
-# v2rayssr
 DOMAIN-SUFFIX,v2rayssr.com
-# 牛马icu
 DOMAIN-SUFFIX,牛马.icu
-# 插件下载
-DOMAIN-SUFFIX,greasyfork.org
-# emby
 DOMAIN-SUFFIX,emby.media
-# opgg
-DOMAIN-SUFFIX,op.gg
-# goodreads
-DOMAIN-SUFFIX,goodreads.com
-# 香港迪士尼
-DOMAIN-SUFFIX,www.hongkongdisneyland.com
-# giffgaff
-DOMAIN-SUFFIX,giffgaff.com
-# 农行掌银
 DOMAIN,msmp.abchina.com.cn,REJECT
-# 部落冲突国际服游戏连接
-DOMAIN,gamea.clashofclans.com
-# 部落冲突国际服游戏主连接 / 端口 9339
-DOMAIN,game.clashofclans.com
-# 部落冲突国际服安装包下载
 DOMAIN,static.clashpost.com
-# Supercell母域名
-DOMAIN-SUFFIX,supercell.com
 DOMAIN,son.zhiaon.top
 DOMAIN-SUFFIX,workbuddy.ai
-# GitHub Container Registry
-DOMAIN-SUFFIX,ghcr.io
-DOMAIN-SUFFIX,pkg-containers.githubusercontent.com
-DOMAIN-SUFFIX,containers.githubusercontent.com
+
+# 1Password US 及其关联服务
+DOMAIN-SUFFIX,1password.com
+DOMAIN-SUFFIX,1passwordservices.com
+DOMAIN-SUFFIX,1passwordusercontent.com
+DOMAIN,accounts.brex.com
+DOMAIN,api.privacy.com
+DOMAIN,api.pwnedpasswords.com
+DOMAIN,cache.agilebits.com
+DOMAIN,in.appcenter.ms
+DOMAIN,jmap.fastmail.com
+DOMAIN,platform.brex.com
+DOMAIN-SUFFIX,1infra.net
+DOMAIN-SUFFIX,fastmail.com
+DOMAIN-SUFFIX,globalsign.com
