@@ -1,0 +1,46 @@
+name: Update AI rules
+on:
+  schedule:
+    - cron: '17 19 * * *' # 03:17 Asia/Shanghai
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - Ai.manual.list
+      - scripts/merge_ai.py
+      - scripts/test_merge_ai.py
+      - .github/workflows/update-ai.yml
+
+permissions:
+  contents: write
+concurrency:
+  group: ai-rules-main
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Test merge and failure handling
+        run: python3 scripts/test_merge_ai.py
+      - name: Build both clients
+        run: python3 scripts/merge_ai.py
+      - name: Publish both lists together if changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -- Ai.list Ai.yaml
+          if git diff --cached --quiet; then
+            echo 'Rules already up to date'
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Update Surge and Mihomo AI rules'
+          git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin HEAD:main
