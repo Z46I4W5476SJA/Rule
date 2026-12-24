@@ -6,7 +6,6 @@ on:
   push:
     branches: [main]
     paths:
-      - Ai.manual.list
       - scripts/merge_ai.py
       - scripts/test_merge_ai.py
       - .github/workflows/update-ai.yml

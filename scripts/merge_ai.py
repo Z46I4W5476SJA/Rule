@@ -1,4 +1,4 @@
-"""Build Surge and Mihomo AI lists from manually curated and upstream data."""
+"""Build Surge and Mihomo AI lists from upstream data."""
 from datetime import datetime
 from pathlib import Path
 import ipaddress as ip
@@ -13,7 +13,7 @@ SOURCES = {
     "networks": "https://ruleset.skk.moe/List/ip/ai.conf",
     "voice": "https://openai.com/chatgpt-voice.json",
 }
-HEADER = """# Generated from Ai.manual.list by scripts/merge_ai.py
+HEADER = """# Generated from upstream sources by scripts/merge_ai.py
 # Sources: https://github.com/inkzuji/Rules and https://openai.com/chatgpt-voice.json
 # Includes modified Sukka rules (AGPL-3.0): https://github.com/SukkaW/Surge
 # Source and changes: https://github.com/Z46I4W5476SJA/Rule
@@ -62,7 +62,7 @@ def parse(text):
         yield kind + "," + val
 
 
-def build(manual, sources, previous=""):
+def build(sources, previous=""):
     voice = json.loads(sources["voice"])
     date = datetime.fromisoformat(voice["creationTime"].replace("Z", "+00:00")).date().isoformat()
     old = re.search(r"^# Voice: ([0-9-]+) (\d+)", previous, re.M)
@@ -71,7 +71,7 @@ def build(manual, sources, previous=""):
         raise ValueError("Invalid Voice address")
     if len(ips) < 400 or (old and (date < old[1] or len(ips) < int(old[2]) / 2)):
         raise ValueError("Stale or truncated Voice source")
-    rules = list(parse(manual))
+    rules = []
     for source, minimum in [("ink", 240), ("domains", 30), ("networks", 400)]:
         rows = list(dict.fromkeys(parse(sources[source])))
         if len(rows) < minimum:
@@ -95,13 +95,13 @@ def build(manual, sources, previous=""):
     surge = list(unique)
     clash = [r for r in surge if not r.startswith("URL-REGEX,")]
     header = HEADER + f"# Voice: {date} {len(ips)}\n"
-    print(f"Manual {len(list(parse(manual)))}, Voice {len(ips)}, Surge {len(surge)}, Mihomo {len(clash)}")
+    print(f"Voice {len(ips)}, Surge {len(surge)}, Mihomo {len(clash)}")
     return header + "\n".join(surge) + "\n", header + "payload:\n" + "".join(
         "  - " + json.dumps(line, ensure_ascii=False) + "\n" for line in clash)
 
 
 if __name__ == "__main__":
     data = {k: fetch(url) for k, url in SOURCES.items()}
-    outputs = build((ROOT / "Ai.manual.list").read_text(), data, (ROOT / "Ai.list").read_text())
+    outputs = build(data, (ROOT / "Ai.list").read_text())
     for name, content in zip(("Ai.list", "Ai.yaml"), outputs):
         (ROOT / name).write_text(content)

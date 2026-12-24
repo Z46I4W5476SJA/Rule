@@ -13,21 +13,20 @@ class TestBuild(unittest.TestCase):
                 dict(ipv4Prefix=f"20.1.{i//256}.{i%256}/32") for i in range(512)])))
 
     def test_merge(self):
-        manual = "DOMAIN,H1.example.org\nDOMAIN,manual.example.org\nURL-REGEX,https://example.org/"
-        surge, clash = build(manual, self.src)
+        self.src["domains"] += "\nDOMAIN,H1.example.org\nURL-REGEX,https://example.org/"
+        surge, clash = build(self.src)
         for text in [surge, clash]:
             self.assertEqual(text.count("DOMAIN,h1.example.org"), 1)
-            self.assertIn("DOMAIN,manual.example.org", text)
             self.assertIn("20.1.0.0/23,no-resolve", text)
         self.assertNotIn("URL-REGEX", clash)
-        self.assertEqual((surge, clash), build(manual, self.src, surge))
+        self.assertEqual((surge, clash), build(self.src, surge))
 
     def test_bad_input(self):
         for key in self.src:
             with self.assertRaises(ValueError):
-                build("", dict(self.src, **{key: ""}))
+                build(dict(self.src, **{key: ""}))
         with self.assertRaises(ValueError):
-            build("", self.src, "# Voice: 2026-12-12 512")
+            build(self.src, "# Voice: 2026-12-12 512")
         for rule in ["FINAL,DIRECT", "IP-CIDR,0.0.0.0/0", "DOMAIN,example.org,DIRECT"]:
             with self.assertRaises(ValueError):
                 list(parse(rule))
