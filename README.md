@@ -1,6 +1,12 @@
 # AI 分流规则
 
-日常分流维护两个文件。需要代理的域名写在 [own.list](own.list)，需要拒绝的域名写在 [reject.list](reject.list)。每行一条规则，不写策略名。托管配置优先匹配拒绝列表，再匹配 Own。1Password US 已合并到 Own。仓库公开，请勿写入订阅链接、密钥或私人地址。旧版 1PasswordUS.list 仅供历史配置兼容。
+日常分流按以下顺序匹配，每行一条规则，不写策略名。
+
+1. [own-reject.list](own-reject.list) 拒绝连接
+2. [own-proxy.list](own-proxy.list) 使用 Own 策略组
+3. [own-direct.list](own-direct.list) 直接连接
+
+1Password US 已合并到 Own。仓库公开，请勿写入订阅链接、密钥或私人地址。旧版 1PasswordUS.list 仅供历史配置兼容。
 
 AI 规则全部来自下方四个上游。北京时间每天 03:17 排队更新，修改生成脚本或工作流也会触发。可在 Actions 的 Update AI rules 中手动运行。
 
